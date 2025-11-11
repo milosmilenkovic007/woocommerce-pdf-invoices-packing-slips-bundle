@@ -1,0 +1,50 @@
+# WordPress
+.DS_Store
+*.log
+*.sql
+*.sqlite
+
+# WP-CLI
+wp-cli.local.yml
+
+# Node modules
+node_modules/
+npm-debug.log
+
+# Composer
+/vendor/
+composer.lock
+
+# Build files
+/build/
+/dist/
+
+# IDE files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.code-workspace
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# PDF output (temporary generated files)
+/tmp/
+/cache/
+
+# PHPUnit
+phpunit.xml
+.phpunit.result.cache
+
+# Environment files
+.env
+.env.local
