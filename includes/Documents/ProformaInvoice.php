@@ -47,6 +47,32 @@ class ProformaInvoice extends OrderDocumentMethods {
 	}
 
 	/**
+	 * Check if the order uses "Pravno lice" payment method
+	 *
+	 * @return bool
+	 */
+	public function is_pravno_lice_payment() {
+		if ( empty( $this->order ) ) {
+			return false;
+		}
+		
+		$payment_method = $this->order->get_payment_method();
+		
+		// Check if payment method is "wc_pravno" (Pravno lice - predračun)
+		return ( $payment_method === 'wc_pravno' );
+	}
+
+	/**
+	 * Override exists() to only show proforma invoice for "Pravno lice" orders
+	 *
+	 * @return bool
+	 */
+	public function exists() {
+		// Only exists if payment method is "Pravno lice" and has a number
+		return $this->is_pravno_lice_payment() && ! empty( $this->data['number'] );
+	}
+
+	/**
 	 * Get the document title
 	 *
 	 * @return string
@@ -93,16 +119,17 @@ class ProformaInvoice extends OrderDocumentMethods {
 	}
 
 	public function init() {
+		// Only initialize if payment method is "Pravno lice"
+		if ( ! $this->is_pravno_lice_payment() ) {
+			return;
+		}
+		
 		// save settings
 		$this->save_settings();
 		$this->initiate_date();
 		$this->initiate_number();
 
 		do_action( 'wpo_wcpdf_init_document', $this );
-	}
-
-	public function exists() {
-		return ! empty( $this->data['number'] );
 	}
 
 	/**

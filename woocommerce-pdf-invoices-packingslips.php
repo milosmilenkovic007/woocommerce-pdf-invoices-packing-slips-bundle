@@ -152,6 +152,9 @@ class WPO_WCPDF {
 		include_once $this->plugin_path() . '/wpo-ips-functions.php';
 		include_once $this->plugin_path() . '/wpo-ips-functions-ubl.php';
 
+		// Proforma Invoice filters
+		include_once $this->plugin_path() . '/includes/Documents/ProformaInvoiceFilters.php';
+
 		// Compatibility classes
 		$this->third_party_plugins = \WPO\IPS\Compatibility\ThirdPartyPlugins::instance();
 		$this->order_util          = \WPO\IPS\Compatibility\OrderUtil::instance();
